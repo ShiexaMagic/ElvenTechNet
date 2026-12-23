@@ -1,0 +1,17 @@
+# The repository root is the web root: anything not listed here is public.
+*.md
+docs
+src
+scripts
+tests
+app
+components
+lib
+ElvenTechNet
+node_modules
+.env*
+tailwind.config.js
+next-env.d.ts
+tsconfig.json
+package-lock.json
+logo.svg
