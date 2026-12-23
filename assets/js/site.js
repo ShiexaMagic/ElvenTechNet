@@ -4,10 +4,10 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function loadScript(src, type) {
+  function loadScript(src, attributes = {}) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      if (type) script.type = type;
+      Object.assign(script, attributes);
       script.src = src;
       script.onload = resolve;
       script.onerror = () => { script.remove(); reject(new Error(`Could not load ${src}`)); };
@@ -185,6 +185,7 @@
 
   // 3D scenes: 4+ MB, so only on larger screens once visible, or on request
   const SPLINE = 'https://unpkg.com/@splinetool/viewer@1.9.28/build/spline-viewer.js';
+  const SPLINE_INTEGRITY = 'sha384-jpR6X5WKyzp8S5WGK4wtWgcz8b5tVt6u+abWnzzu3Dz+qsbf+VpzR11+inpFIhJ8';
   let spline;
   async function loadScene(scene) {
     if (scene.dataset.loading) return;
@@ -192,7 +193,7 @@
     const button = scene.querySelector('button');
     button.textContent = 'Loading…';
     try {
-      spline ??= loadScript(SPLINE, 'module');
+      spline ??= loadScript(SPLINE, { type: 'module', crossOrigin: 'anonymous', integrity: SPLINE_INTEGRITY });
       await spline;
       const viewer = document.createElement('spline-viewer');
       viewer.setAttribute('loading-anim-type', 'spinner-small-light');

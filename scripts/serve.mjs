@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const require = createRequire(import.meta.url);
 const root = resolve(import.meta.dirname, '..');
@@ -40,5 +41,10 @@ createServer(async (req, res) => {
   const servable = file.startsWith(root + sep) && existsSync(file) && statSync(file).isFile();
   if (!servable) { file = join(root, '404.html'); res.statusCode = 404; }
   res.setHeader('Content-Type', types[extname(file).toLowerCase()] ?? 'application/octet-stream');
-  res.end(existsSync(file) ? readFileSync(file) : 'Not found');
+  let body = existsSync(file) ? readFileSync(file) : Buffer.from('Not found');
+  if (/\.(html|css|js|svg|xml|txt)$/.test(file) && /gzip/.test(req.headers['accept-encoding'] ?? '')) {
+    res.setHeader('Content-Encoding', 'gzip');
+    body = gzipSync(body);
+  }
+  res.end(body);
 }).listen(port, () => console.log(`http://localhost:${port}`));
