@@ -1,0 +1,162 @@
+/* Site styles. Compiled with Tailwind by `npm run build` into assets/css/site.css.
+   Custom rules come first so utilities can override them. */
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+html.modal-open { overflow: hidden; }
+body { overflow-x: hidden; }
+a, button { transition: all 0.3s ease; }
+
+/* Tailwind's preflight would otherwise make icons display:block */
+svg.icon {
+  display: inline-block;
+  height: 1em;
+  width: 1.125em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+:focus-visible { outline: 3px solid #15803d; outline-offset: 2px; }
+footer :focus-visible { outline-color: #4ade80; }
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: #15803d;
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Entrance animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fadeIn 0.8s cubic-bezier(0.39, 0.575, 0.565, 1) both; }
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+
+/* Hero */
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.5); }
+}
+.hero-image { animation: slowZoom 15s ease-in-out infinite alternate; will-change: transform; }
+
+/* Mobile menu. visibility keeps the closed menu out of the tab order. */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+.mobile-menu.active { max-height: 500px; opacity: 1; visibility: visible; }
+
+@media (max-width: 768px) {
+  .text-center-mobile { text-align: center !important; }
+  button { min-height: 44px; min-width: 44px; }
+}
+
+/* 3D scenes: a poster image, replaced by <spline-viewer> from site.js */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 350px;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+}
+.scene img, .scene spline-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene img { object-fit: contain; }
+.scene spline-viewer { display: block; }
+.scene button { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); }
+@media (min-width: 640px) { .scene { height: 400px; } }
+@media (min-width: 768px) { .scene { width: 100%; height: 450px; margin-inline: 0; border-radius: 0.5rem; } }
+@media (min-width: 1024px) { .scene { height: 500px; } }
+
+/* Background grid; squares are added by site.js while the section is on screen */
+.animated-grid-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.animated-grid-pattern svg { width: 100%; height: 100%; }
+.grid-square {
+  fill: rgba(0, 0, 0, 0.075);
+  opacity: 0;
+  animation: gridSquare 5s ease-in-out infinite paused;
+}
+.in-view .grid-square { animation-play-state: running; }
+@keyframes gridSquare {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.4; }
+}
+
+/* Gallery */
+@keyframes scroll-right { to { transform: translateX(-50%); } }
+.infinite-scroll { animation: scroll-right 80s linear infinite; }
+.infinite-scroll:hover { animation-play-state: paused; }
+.scroll-container {
+  -webkit-mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.image-item { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease, filter 0.3s ease; }
+.image-item:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+/* Links with a hover preview */
+a[data-preview] { text-decoration: underline; text-underline-offset: 2px; }
+#hover-preview {
+  position: fixed;
+  z-index: 55;
+  width: 210px;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.8) translateY(-10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+#hover-preview.visible { opacity: 1; transform: none; }
+#hover-preview img { width: 192px; height: 112px; object-fit: cover; border-radius: 6px; }
+
+/* Modals */
+.modal { background: rgba(0, 0, 0, 0.6); }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.modal > div { animation: modalIn 0.3s ease; }
+.video-option { border: 2px solid transparent; }
+.video-option:hover {
+  border-color: #10b981;
+  background-color: #f0fdf4;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+}
+
+/* Forms */
+[aria-invalid="true"] { border-color: #b91c1c !important; }
+.field-error { margin-top: 0.25rem; font-size: 0.875rem; color: #b91c1c; }
+.honeypot { position: absolute; left: -9999px; }
+
+/* Remove this class from #team-section in index.html to show the team */
+.hidden-team { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

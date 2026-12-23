@@ -1,33 +1,91 @@
 {
-  "buildCommand": "echo 'No build needed for static HTML'",
+  "buildCommand": "echo 'No build needed: compiled assets are committed'",
   "outputDirectory": ".",
   "installCommand": "echo 'No dependencies to install'",
-  "headers": [
+  "redirects": [
     {
       "source": "/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
-      ]
+      "destination": "/",
+      "permanent": true
     },
+    {
+      "source": "/pdf/Elven%20report%20thermal%20comfort%2020230511.pdf",
+      "destination": "/pdf/firefighter-uniform-thermal-comfort-report-2023-05-11.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/Elven%20report%20mechanical%2020230511.pdf",
+      "destination": "/pdf/firefighter-uniform-mechanical-report-2023-05-11.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FireGuard%20Light%20TaG%20test%20report.pdf",
+      "destination": "/pdf/fireguard-light-tag-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FireGuard%20Light%20D149%20test%20report.pdf",
+      "destination": "/pdf/fireguard-light-d149-d3755-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FireGuard%20Light%20D3755%20test%20report.pdf",
+      "destination": "/pdf/fireguard-light-d149-d3755-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/_opp_0026838_Infinita_Lab_Report.pdf",
+      "destination": "/pdf/fireguard-light-astm-e1225-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/X25-016.pdf",
+      "destination": "/pdf/fireguard-light-astm-e1050-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FigreGuard%20REINFORCED%20BETR%20test.pdf",
+      "destination": "/pdf/fireguard-reinforced-betr-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FigreGuard%20Reinforced%20TaG%20test%20report.pdf",
+      "destination": "/pdf/fireguard-reinforced-tag-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/FigreGuard%20PRO%20BETR%20test.pdf",
+      "destination": "/pdf/fireguard-pro-betr-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/Elven%20Tech%20FigreGuard%20PRO%20TaG%20test%20report.pdf",
+      "destination": "/pdf/fireguard-pro-tag-test-report.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/Fire%20Guard%20light%2010mm%20TaG%20test.pdf",
+      "destination": "/pdf/fireguard-light-10mm-tag-test-report.pdf",
+      "permanent": true
+    }
+  ],
+  "headers": [
     {
       "source": "/(.*)",
       "headers": [
         {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-eval' https://unpkg.com/@splinetool/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://prod.spline.design https://unpkg.com https://www.gstatic.com https://www.google.com/recaptcha/; worker-src 'self' blob:; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
@@ -36,8 +94,35 @@
           "value": "DENY"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://www.elventech.net"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/pdf/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|logo.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     }
