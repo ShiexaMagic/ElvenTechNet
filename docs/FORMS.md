@@ -22,7 +22,8 @@ only apply to new deployments.
 | `EMAILJS_CONTACT_TEMPLATE` | no | Default `template_contact_form` |
 | `EMAILJS_SAMPLE_TEMPLATE` | no | Default `template_sample_request` |
 
-In the reCAPTCHA admin console, the key's domain list must include every host the form runs on, including any preview host.
+In the reCAPTCHA admin console, the key's domain list must include every host the form runs on, including any preview host
+(`vercel.app` covers all previews; remove it again after testing).
 
 ## 2. EmailJS dashboard
 
