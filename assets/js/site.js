@@ -173,7 +173,7 @@
         if (result.error === 'rate_limited') { offerEmail(form, 'Too many requests from your network.'); return; }
         window.grecaptcha.reset(captchaIds.get(box)); // tokens are single-use
         if (result.error === 'captcha') setStatus(form, 'The reCAPTCHA check expired. Please complete it again.');
-        else offerEmail(form, 'Your message could not be sent.');
+        else offerEmail(form, `Your message could not be sent (${result.code ?? result.error ?? response.status}).`);
       } catch {
         offerEmail(form, 'Your message could not be sent.');
       } finally {

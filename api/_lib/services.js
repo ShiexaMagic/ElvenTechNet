@@ -13,6 +13,8 @@ async function verifyCaptcha(token, ip) {
   return codes.some((code) => String(code).endsWith('-input-secret')) ? 'misconfigured' : 'rejected';
 }
 
+const HINTS = ['non-browser', 'private key', 'public key', 'user id', 'template id', 'service id', 'captcha', 'gmail', 'recipient', 'quota', 'limit'];
+
 /** Throws unless EmailJS accepted the message. */
 async function sendEmail(templateId, templateParams) {
   const response = await fetch(EMAILJS_URL, {
@@ -27,7 +29,13 @@ async function sendEmail(templateId, templateParams) {
     }),
     signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error(`status ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(`status ${response.status}`);
+    // The reply may echo submitted data, so keep only a known keyword from it.
+    const text = (await response.text().catch(() => '')).toLowerCase();
+    error.hint = HINTS.find((hint) => text.includes(hint));
+    throw error;
+  }
 }
 
 module.exports = { verifyCaptcha, sendEmail };

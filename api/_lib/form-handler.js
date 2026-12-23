@@ -78,14 +78,15 @@ const createFormHandler = (form) => async (req, res) => {
     }
   } catch (error) {
     log(`captcha check failed: ${reason(error)}`);
-    return fail(res, 502, 'delivery');
+    return fail(res, 502, 'delivery', { code: `captcha ${reason(error)}` });
   }
 
   try {
     await sendEmail(form.templateId(), form.params(values));
   } catch (error) {
-    log(`EmailJS failed: ${reason(error)}`);
-    return fail(res, 502, 'delivery');
+    const why = [reason(error), error.hint].filter(Boolean).join(', ');
+    log(`EmailJS failed: ${why}`);
+    return fail(res, 502, 'delivery', { code: `email ${why}` });
   }
   return reply(res, 200, { ok: true });
 };
